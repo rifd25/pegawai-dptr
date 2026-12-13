@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Data Pegawai — DPTR</title>
+    <title>Dashboard Data Pegawai DPTR</title>
     <!-- Favicon SVG dengan ikon ID Card -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z'/></svg>">
     <!-- Tailwind CSS -->
@@ -117,18 +117,18 @@
         }
 
         .mac-glass-dropdown {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(26px) saturate(200%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.15);
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(203, 213, 225, 0.85);
+            box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.22);
         }
         .dark .mac-glass-dropdown {
-            background: rgba(22, 29, 46, 0.92);
-            backdrop-filter: blur(26px) saturate(200%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
+            background: rgba(15, 23, 42, 0.97);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75);
         }
 
         /* Interactive Spring Hover */
@@ -238,8 +238,7 @@
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight flex items-center gap-2">
-                            <span>Dashboard Data Pegawai</span>
-                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20">DPTR</span>
+                            <span>Dashboard Data Pegawai DPTR</span>
                         </h1>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5" id="sync-status">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -489,8 +488,8 @@
         <!-- VIEW 2: DATA PEGAWAI TABEL                 -->
         <!-- ========================================== -->
         <div id="view-pegawai" class="hidden space-y-6">
-            <!-- Filter Bar -->
-            <section class="mac-glass rounded-3xl p-5 space-y-4">
+            <!-- Filter Bar (z-30 & relative agar dropdown selalu tampil di atas tabel) -->
+            <section class="mac-glass rounded-3xl p-5 space-y-4 relative z-30">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="relative flex-1">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -525,7 +524,7 @@
                             <span id="label-filter-bidang" class="truncate text-left">Semua Bidang</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-bidang" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
+                        <div id="dropdown-bidang" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-50 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -542,7 +541,7 @@
                             <span id="label-filter-status" class="truncate text-left">Semua Status</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-status" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
+                        <div id="dropdown-status" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-50 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -559,7 +558,7 @@
                             <span id="label-filter-aktif" class="truncate text-left">Semua Status Aktif</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-aktif" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
+                        <div id="dropdown-aktif" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-50 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -576,7 +575,7 @@
                             <span id="label-filter-level" class="truncate text-left">Semua Level</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-level" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
+                        <div id="dropdown-level" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-50 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -588,8 +587,8 @@
                 </div>
             </section>
 
-            <!-- Table Container -->
-            <section class="mac-glass rounded-3xl overflow-hidden flex flex-col">
+            <!-- Table Container (z-10 & relative agar berada di bawah layer dropdown filter) -->
+            <section class="mac-glass rounded-3xl overflow-hidden flex flex-col relative z-10">
                 <div class="px-6 py-4 border-b border-slate-200/50 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/30 dark:bg-slate-800/30">
                     <div class="flex items-center space-x-2.5">
                         <h2 class="text-sm font-bold text-slate-800 dark:text-white">Daftar Pegawai</h2>
@@ -831,8 +830,8 @@
                         <i class="fa-solid fa-server"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Dashboard Management Data Pegawai v2.5</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sistem Pengelolaan & Visualisasi Data Pegawai Terintegrasi Google Spreadsheet — macOS Glassmorphism Edition</p>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Dashboard Data Pegawai DPTR v2.5</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sistem Pengelolaan & Visualisasi Data Pegawai Terintegrasi Google Spreadsheet</p>
                     </div>
                 </div>
 
@@ -844,7 +843,7 @@
                         <ul class="space-y-2.5 list-disc list-inside text-slate-600 dark:text-slate-300">
                             <li><strong>Live Google Spreadsheet Integration</strong>: Sinkronisasi data otomatis langsung dari cloud spreadsheet dengan tombol Update Data.</li>
                             <li><strong>Perhitungan Pensiun Otomatis</strong>: Estimasi waktu hitung mundur sisa masa bakti pegawai berdasarkan BUP.</li>
-                            <li><strong>macOS Glass UI & Dark Mode</strong>: Efek transparansi kaca modern yang adaptif terhadap tema terang maupun gelap.</li>
+                            <li><strong>Glass UI & Dark Mode</strong>: Efek transparansi kaca modern yang adaptif terhadap tema terang maupun gelap.</li>
                             <li><strong>Filter Multi-Select & Multi-Export</strong>: Menyaring data dinamis dengan banyak kriteria sekaligus dan ekspor ke Excel siap cetak.</li>
                         </ul>
                     </div>
@@ -874,8 +873,8 @@
     <!-- Footer Glass -->
     <footer class="mac-glass-header border-t border-slate-200/40 dark:border-white/5 py-4 mt-auto transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 gap-2">
-            <p>&copy; 2026 Dashboard Data Pegawai. Seluruh hak cipta dilindungi.</p>
-            <p>Terintegrasi Google Sheets &bull; macOS Glass UI</p>
+            <p>&copy; 2026 Dashboard Data Pegawai DPTR. Seluruh hak cipta dilindungi.</p>
+            <p>Terintegrasi Google Sheets &bull; Tema Adaptif</p>
         </div>
     </footer>
 
@@ -1290,9 +1289,9 @@
             const itemsHtml = values.map(v => {
                 const isChecked = selectedFilters[filterKey].has(v) ? 'checked' : '';
                 return `
-                    <label class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-xl hover:bg-brand-500/10 dark:hover:bg-white/10 cursor-pointer text-xs text-slate-700 dark:text-slate-200 select-none transition-colors">
-                        <input type="checkbox" value="${escapeHtml(v)}" ${isChecked} onchange="toggleFilterOption('${filterKey}', '${escapeJs(v)}')" class="rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500 bg-white dark:bg-slate-700">
-                        <span class="truncate" title="${escapeHtml(v)}">${escapeHtml(v)}</span>
+                    <label class="flex items-center space-x-2.5 px-2.5 py-2 rounded-xl hover:bg-brand-500/15 dark:hover:bg-slate-800 cursor-pointer text-xs font-medium text-slate-800 dark:text-slate-100 select-none transition-colors">
+                        <input type="checkbox" value="${escapeHtml(v)}" ${isChecked} onchange="toggleFilterOption('${filterKey}', '${escapeJs(v)}')" class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-500 text-brand-600 focus:ring-brand-500 bg-white dark:bg-slate-800 shrink-0">
+                        <span class="truncate text-slate-800 dark:text-slate-100" title="${escapeHtml(v)}">${escapeHtml(v)}</span>
                     </label>
                 `;
             }).join('');
