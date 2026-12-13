@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="min-h-screen bg-slate-50 dark:bg-slate-900">
+<html lang="id" class="min-h-screen scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Data Pegawai</title>
+    <title>Dashboard Data Pegawai — macOS Glass Edition</title>
     <!-- Favicon SVG dengan ikon ID Card -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z'/></svg>">
     <!-- Tailwind CSS -->
@@ -25,17 +25,18 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         brand: {
                             50: '#f0f9ff',
                             100: '#e0f2fe',
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            700: '#075985',
-                            800: '#0c4a6e',
-                            900: '#07364f',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
                         }
                     }
                 }
@@ -53,26 +54,154 @@
         })();
     </script>
     <style>
-        /* Kustomisasi Scrollbar agar selaras dengan Light & Dark Mode */
+        /* macOS Ambient Wallpaper & Mesh Gradients */
+        .macos-wallpaper {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 45%, #fce7f3 80%, #e0e7ff 100%);
+            background-attachment: fixed;
+        }
+        .dark .macos-wallpaper {
+            background: linear-gradient(135deg, #090d16 0%, #111827 45%, #161329 80%, #0b132b 100%);
+            background-attachment: fixed;
+        }
+
+        /* Floating Ambient Orbs */
+        @keyframes floatBlob1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.08); }
+            66% { transform: translate(-25px, 25px) scale(0.95); }
+        }
+        @keyframes floatBlob2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-45px, 35px) scale(1.05); }
+            66% { transform: translate(30px, -20px) scale(0.92); }
+        }
+        .blob-1 { animation: floatBlob1 18s ease-in-out infinite; }
+        .blob-2 { animation: floatBlob2 22s ease-in-out infinite; }
+
+        /* macOS Glassmorphism Cards & Panels */
+        .mac-glass {
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 8px 32px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+        }
+        .dark .mac-glass {
+            background: rgba(22, 29, 46, 0.65);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 10px 36px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .mac-glass-header {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .dark .mac-glass-header {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mac-glass-inset {
+            background: rgba(255, 255, 255, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+        .dark .mac-glass-inset {
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .mac-glass-dropdown {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.15);
+        }
+        .dark .mac-glass-dropdown {
+            background: rgba(22, 29, 46, 0.92);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Interactive Spring Hover */
+        .mac-card-hover {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+        }
+        .mac-card-hover:hover {
+            transform: translateY(-4px) scale(1.005);
+            box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.15), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+        }
+        .dark .mac-card-hover:hover {
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Smooth View & Tab Switching Animation */
+        @keyframes macViewEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .animate-mac-view {
+            animation: macViewEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.98);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Modal & Dropdown Spring Animation */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Kustomisasi Scrollbar ala macOS */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-        }
-        .dark ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: rgba(148, 163, 184, 0.45);
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            background-clip: content-box;
         }
         .dark ::-webkit-scrollbar-thumb {
-            background: #475569;
+            background: rgba(100, 116, 139, 0.45);
+            border: 2px solid transparent;
+            background-clip: content-box;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: rgba(100, 116, 139, 0.75);
         }
         .scrollbar-none::-webkit-scrollbar {
             display: none;
@@ -83,20 +212,34 @@
         }
     </style>
 </head>
-<body class="min-h-screen font-sans text-slate-800 dark:text-slate-100 antialiased bg-slate-50 dark:bg-slate-900 flex flex-col transition-colors duration-200">
+<body class="min-h-screen font-sans text-slate-800 dark:text-slate-100 antialiased macos-wallpaper flex flex-col transition-colors duration-300 relative overflow-x-hidden">
 
-    <!-- Top Navigation Header -->
-    <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 shadow-sm transition-colors duration-200">
+    <!-- Ambient macOS Background Light Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="blob-1 absolute -top-28 -left-24 w-96 h-96 rounded-full bg-sky-400/25 dark:bg-sky-500/15 blur-3xl"></div>
+        <div class="blob-2 absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-indigo-400/25 dark:bg-indigo-600/15 blur-3xl"></div>
+        <div class="blob-1 absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-pink-400/20 dark:bg-purple-600/15 blur-3xl"></div>
+    </div>
+
+    <!-- Top Navigation Header (macOS Window Bar + Segmented Control Dock) -->
+    <header class="mac-glass-header sticky top-0 z-30 shadow-sm transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <!-- Brand Title -->
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                <!-- Brand Title + macOS Window Traffic Lights -->
+                <div class="flex items-center space-x-3.5">
+                    <div class="hidden md:flex items-center space-x-1.5 mr-1">
+                        <span class="w-3 h-3 rounded-full bg-rose-400/90 border border-rose-500/30 shadow-inner"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400/90 border border-amber-500/30 shadow-inner"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400/90 border border-emerald-500/30 shadow-inner"></span>
+                    </div>
+
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 via-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 ring-1 ring-white/40">
                         <i class="fa-solid fa-id-card text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight flex items-center gap-2">
                             <span>Dashboard Data Pegawai</span>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20">macOS UI</span>
                         </h1>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5" id="sync-status">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -106,64 +249,68 @@
                 </div>
 
                 <!-- Header Actions -->
-                <div class="flex items-center space-x-2 sm:space-x-3">
+                <div class="flex items-center space-x-2.5">
                     <!-- Dark/Light Theme Toggle -->
-                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus:outline-none" title="Ubah Tema (Gelap/Terang)">
-                        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
-                        <i class="fa-solid fa-sun text-lg hidden dark:block text-amber-400"></i>
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-2xl mac-glass-inset text-slate-600 dark:text-slate-300 hover:scale-105 active:scale-95 transition-all focus:outline-none shadow-sm" title="Ubah Tema (Gelap/Terang)">
+                        <i class="fa-solid fa-moon text-base dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-base hidden dark:block text-amber-400"></i>
                     </button>
 
                     <!-- Refresh Button -->
-                    <button onclick="fetchData()" class="inline-flex items-center px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm">
+                    <button onclick="fetchData()" class="inline-flex items-center px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-2xl text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 hover:scale-[1.02] active:scale-95 transition-all shadow-md shadow-brand-500/25 ring-1 ring-white/25">
                         <i class="fa-solid fa-arrows-rotate mr-2" id="refresh-icon"></i>
                         <span>Update Data</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Navigation Tabs Bar dengan Ikon Lengkap -->
-            <nav class="flex space-x-1 sm:space-x-2 border-t border-slate-100 dark:border-slate-700/50 overflow-x-auto py-2 scrollbar-none" id="main-nav">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/50 shadow-sm">
-                    <i class="fa-solid fa-chart-pie mr-2"></i>
-                    Dashboard
-                </button>
-                <button onclick="switchTab('pegawai')" id="tab-pegawai" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <i class="fa-solid fa-users mr-2"></i>
-                    Data Pegawai
-                </button>
-                <button onclick="switchTab('jabatan')" id="tab-jabatan" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <i class="fa-solid fa-briefcase mr-2"></i>
-                    Data Per Jabatan
-                </button>
-                <button onclick="switchTab('bidang')" id="tab-bidang" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <i class="fa-solid fa-sitemap mr-2"></i>
-                    Data Per Bidang
-                </button>
-                <button onclick="switchTab('pensiun')" id="tab-pensiun" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <i class="fa-solid fa-user-clock mr-2"></i>
-                    Pegawai Pensiun
-                </button>
-                <button onclick="switchTab('about')" id="tab-about" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-                    <i class="fa-solid fa-circle-info mr-2"></i>
-                    About Sistem
-                </button>
-            </nav>
+            <!-- macOS Segmented Navigation Bar -->
+            <div class="py-2.5 border-t border-slate-200/40 dark:border-white/5 overflow-x-auto scrollbar-none">
+                <nav class="inline-flex items-center p-1 rounded-2xl bg-slate-200/60 dark:bg-slate-800/70 backdrop-blur-md border border-white/50 dark:border-white/10 space-x-1 min-w-max" id="main-nav">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm scale-[1.02]">
+                        <i class="fa-solid fa-chart-pie mr-2 text-brand-500"></i>
+                        Dashboard
+                    </button>
+                    <button onclick="switchTab('pegawai')" id="tab-pegawai" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40">
+                        <i class="fa-solid fa-users mr-2"></i>
+                        Data Pegawai
+                    </button>
+                    <button onclick="switchTab('jabatan')" id="tab-jabatan" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40">
+                        <i class="fa-solid fa-briefcase mr-2"></i>
+                        Data Per Jabatan
+                    </button>
+                    <button onclick="switchTab('bidang')" id="tab-bidang" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40">
+                        <i class="fa-solid fa-sitemap mr-2"></i>
+                        Data Per Bidang
+                    </button>
+                    <button onclick="switchTab('pensiun')" id="tab-pensiun" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40">
+                        <i class="fa-solid fa-user-clock mr-2"></i>
+                        Pegawai Pensiun
+                    </button>
+                    <button onclick="switchTab('about')" id="tab-about" class="nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40">
+                        <i class="fa-solid fa-circle-info mr-2"></i>
+                        About Sistem
+                    </button>
+                </nav>
+            </div>
         </div>
     </header>
 
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Connection Alert Banner -->
-        <div id="connection-alert" class="hidden rounded-xl border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/40 p-4 text-amber-800 dark:text-amber-300 flex items-start justify-between shadow-sm">
+        <!-- Connection Alert Banner (Glassmorphism) -->
+        <div id="connection-alert" class="hidden rounded-2xl mac-glass border-amber-300/60 dark:border-amber-500/30 p-4 text-amber-900 dark:text-amber-200 flex items-start justify-between animate-mac-view">
             <div class="flex items-start space-x-3">
-                <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg mt-0.5"></i>
+                <div class="w-8 h-8 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                </div>
                 <div class="text-xs sm:text-sm">
-                    <span class="font-semibold" id="alert-title">Koneksi Spreadsheet Terbatas!</span>
-                    <p class="mt-0.5" id="alert-desc">Akses langsung file lokal dibatasi CORS. Menggunakan sampel data. Silakan gunakan tombol 'Update Data' untuk menyinkronkan data.</p>
+                    <span class="font-bold" id="alert-title">Koneksi Spreadsheet Terbatas!</span>
+                    <p class="mt-0.5 opacity-90" id="alert-desc">Akses langsung file lokal dibatasi CORS. Menggunakan sampel data. Silakan gunakan tombol 'Update Data' untuk menyinkronkan data.</p>
                 </div>
             </div>
-            <button onclick="closeAlert()" class="text-amber-500 hover:text-amber-700 dark:hover:text-amber-200">
+            <button onclick="closeAlert()" class="text-amber-600 dark:text-amber-400 hover:opacity-75 p-1">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
@@ -171,25 +318,29 @@
         <!-- ========================================== -->
         <!-- VIEW 1: DASHBOARD OVERVIEW (MENU UTAMA)    -->
         <!-- ========================================== -->
-        <div id="view-dashboard" class="space-y-6">
+        <div id="view-dashboard" class="space-y-6 animate-mac-view">
 
-            <!-- Quick Search Bar Form -->
-            <section class="bg-gradient-to-r from-brand-600 to-indigo-700 dark:from-brand-700 dark:to-indigo-800 rounded-2xl p-6 text-white shadow-md">
-                <div class="max-w-3xl space-y-3">
-                    <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass text-brand-200"></i>
+            <!-- Spotlight Quick Search Bar Form -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600/90 via-indigo-600/90 to-purple-700/90 backdrop-blur-xl p-6 sm:p-7 text-white shadow-xl shadow-indigo-500/15 border border-white/30 scroll-reveal">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+                <div class="max-w-3xl space-y-3 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-semibold tracking-wide border border-white/20">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sky-200"></i>
+                        <span>Spotlight Search</span>
+                    </div>
+                    <h2 class="text-lg sm:text-2xl font-bold tracking-tight flex items-center gap-2.5">
                         Pencarian Cepat Pegawai
                     </h2>
-                    <p class="text-xs sm:text-sm text-brand-100">Masukkan Nama, NIP, Jabatan, atau Tim untuk mencari pegawai secara instan. Hasil akan otomatis ditampilkan pada menu Data Pegawai.</p>
+                    <p class="text-xs sm:text-sm text-sky-100/90">Masukkan Nama, NIP, Jabatan, atau Tim untuk mencari pegawai secara instan. Hasil akan otomatis ditampilkan pada menu Data Pegawai.</p>
                     
-                    <form onsubmit="handleDashboardSearch(event)" class="pt-1">
-                        <div class="relative flex items-center">
-                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                                <i class="fa-solid fa-user-gear text-sm sm:text-base"></i>
+                    <form onsubmit="handleDashboardSearch(event)" class="pt-1.5">
+                        <div class="relative flex items-center group">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-brand-600 transition-colors">
+                                <i class="fa-solid fa-magnifying-glass text-sm sm:text-base"></i>
                             </div>
-                            <input type="text" id="dashboard-search-input" onkeyup="handleDashboardKeyUp(event)" placeholder="Ketik Nama, NIP, Jabatan, atau Bidang..." class="w-full pl-11 pr-28 py-3.5 bg-white dark:bg-slate-800 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-brand-300 dark:focus:ring-brand-900 transition-all shadow-inner">
-                            <button type="submit" class="absolute right-1.5 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 shadow">
-                                <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="dashboard-search-input" onkeyup="handleDashboardKeyUp(event)" placeholder="Ketik Nama, NIP, Jabatan, atau Bidang..." class="w-full pl-11 pr-28 py-3.5 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-white/30 transition-all shadow-lg">
+                            <button type="submit" class="absolute right-1.5 px-4 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-md active:scale-95">
+                                <i class="fa-solid fa-arrow-right"></i>
                                 <span>Cari</span>
                             </button>
                         </div>
@@ -199,75 +350,77 @@
 
             <!-- Summary KPI Cards -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 scroll-reveal" style="transition-delay: 50ms;">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Pegawai</p>
-                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1" id="kpi-total">0</h3>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Pegawai</p>
+                            <h3 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1 tracking-tight" id="kpi-total">0</h3>
                         </div>
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400/20 to-blue-600/20 border border-sky-400/30 text-blue-600 dark:text-sky-400 flex items-center justify-center text-xl shadow-inner">
                             <i class="fa-solid fa-users"></i>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                        <span class="text-emerald-600 dark:text-emerald-400 font-medium flex items-center mr-1">
+                    <div class="mt-3.5 flex items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center mr-1.5">
                             <i class="fa-solid fa-circle-check mr-1"></i> Terdaftar
                         </span>
                         <span>dalam basis data</span>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 scroll-reveal" style="transition-delay: 120ms;">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pegawai Aktif</p>
-                            <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="kpi-aktif">0</h3>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pegawai Aktif</p>
+                            <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tracking-tight" id="kpi-aktif">0</h3>
                         </div>
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-600/20 border border-emerald-400/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shadow-inner">
                             <i class="fa-solid fa-user-check"></i>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                        <span class="text-slate-600 dark:text-slate-400 font-medium mr-1" id="kpi-nonaktif-sub">0 Non-Aktif</span>
+                    <div class="mt-3.5 flex items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span class="text-slate-600 dark:text-slate-300 font-medium mr-1" id="kpi-nonaktif-sub">0 Non-Aktif</span>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 scroll-reveal" style="transition-delay: 190ms;">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">PNS / ASN</p>
-                            <h3 class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1" id="kpi-pns">0</h3>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">PNS / ASN</p>
+                            <h3 class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 tracking-tight" id="kpi-pns">0</h3>
                         </div>
-                        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-400/20 to-purple-600/20 border border-indigo-400/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl shadow-inner">
                             <i class="fa-solid fa-building-user"></i>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                        <span class="text-slate-600 dark:text-slate-400 font-medium mr-1" id="kpi-nonpns-sub">0 PPPK / Non-PNS</span>
+                    <div class="mt-3.5 flex items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span class="text-slate-600 dark:text-slate-300 font-medium mr-1" id="kpi-nonpns-sub">0 PPPK / Non-PNS</span>
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-all">
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 scroll-reveal" style="transition-delay: 260ms;">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Segera Pensiun</p>
-                            <h3 class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1" id="kpi-pensiun">0</h3>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Segera Pensiun</p>
+                            <h3 class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 tracking-tight" id="kpi-pensiun">0</h3>
                         </div>
-                        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-600/20 border border-amber-400/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl shadow-inner">
                             <i class="fa-solid fa-user-clock"></i>
                         </div>
                     </div>
-                    <div class="mt-3 flex items-center text-xs text-slate-500 dark:text-slate-400">
-                        <span class="text-slate-600 dark:text-slate-400 font-medium mr-1">Dalam 2 tahun ke depan</span>
+                    <div class="mt-3.5 flex items-center text-xs text-slate-500 dark:text-slate-400">
+                        <span class="text-slate-600 dark:text-slate-300 font-medium mr-1">Dalam 2 tahun ke depan</span>
                     </div>
                 </div>
             </section>
 
             <!-- Charts Section -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-300">
-                    <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-                        <i class="fa-solid fa-chart-pie text-brand-500"></i>
+                <div class="mac-glass mac-card-hover rounded-3xl p-6 scroll-reveal">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mb-4">
+                        <span class="w-7 h-7 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </span>
                         Sebaran Pegawai per Bidang
                     </h3>
                     <div class="relative h-64 w-full flex items-center justify-center">
@@ -275,9 +428,11 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-300">
-                    <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-                        <i class="fa-solid fa-chart-bar text-indigo-500"></i>
+                <div class="mac-glass mac-card-hover rounded-3xl p-6 scroll-reveal" style="transition-delay: 100ms;">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2.5 mb-4">
+                        <span class="w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-chart-bar"></i>
+                        </span>
                         Status Kepegawaian
                     </h3>
                     <div class="relative h-64 w-full flex items-center justify-center">
@@ -289,10 +444,10 @@
             <!-- Quick Widgets Section -->
             <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- All Bidang List Card -->
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-                    <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                        <span>
-                            <i class="fa-solid fa-sitemap text-brand-500 mr-1.5"></i>
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 space-y-3.5 scroll-reveal">
+                    <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center justify-between">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-sitemap text-brand-500"></i>
                             Daftar Semua Bidang
                         </span>
                     </h4>
@@ -302,9 +457,9 @@
                 </div>
 
                 <!-- Level Breakdown -->
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-                    <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                        <i class="fa-solid fa-layer-group text-sky-500 mr-1.5"></i>
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 space-y-3.5 scroll-reveal" style="transition-delay: 80ms;">
+                    <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-sky-500"></i>
                         Distribusi Level
                     </h4>
                     <div id="widget-level" class="space-y-2 text-xs max-h-60 overflow-y-auto pr-1 scrollbar-none">
@@ -313,10 +468,10 @@
                 </div>
 
                 <!-- Next Retirement Alert Card -->
-                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                <div class="mac-glass mac-card-hover rounded-3xl p-5 space-y-3.5 scroll-reveal" style="transition-delay: 160ms;">
                     <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                            <i class="fa-solid fa-hourglass-half text-rose-500 mr-1.5"></i>
+                        <h4 class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half text-rose-500"></i>
                             Pensiun Terdekat
                         </h4>
                         <button onclick="switchTab('pensiun')" class="text-[11px] text-brand-600 dark:text-brand-400 font-semibold hover:underline">
@@ -335,21 +490,21 @@
         <!-- ========================================== -->
         <div id="view-pegawai" class="hidden space-y-6">
             <!-- Filter Bar -->
-            <section class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <section class="mac-glass rounded-3xl p-5 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="relative flex-1">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </div>
-                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cari Nama, NIP, Jabatan, Tim..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cari Nama, NIP, Jabatan, Tim..." class="w-full pl-10 pr-4 py-2.5 mac-glass-inset rounded-2xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
                     </div>
 
                     <div class="flex items-center space-x-2">
-                        <button onclick="exportToExcel()" class="inline-flex items-center px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-xl text-xs font-medium transition-colors">
+                        <button onclick="exportToExcel()" class="inline-flex items-center px-4 py-2.5 mac-glass-inset text-slate-700 dark:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-700/70 rounded-2xl text-xs font-semibold transition-all active:scale-95">
                             <i class="fa-solid fa-file-excel text-emerald-600 dark:text-emerald-400 mr-2"></i>
                             Export Excel
                         </button>
-                        <button onclick="resetFilters()" class="inline-flex items-center px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-xl text-xs font-medium transition-colors">
+                        <button onclick="resetFilters()" class="inline-flex items-center px-4 py-2.5 mac-glass-inset text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/70 rounded-2xl text-xs font-semibold transition-all active:scale-95">
                             <i class="fa-solid fa-rotate-left mr-2"></i>
                             Reset Filter
                         </button>
@@ -357,7 +512,7 @@
                 </div>
 
                 <!-- Multi-Select Dropdown Filters -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-slate-700/50" id="multi-filter-container">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-200/50 dark:border-white/10" id="multi-filter-container">
                     <!-- Filter Bidang -->
                     <div class="relative multi-select-wrapper" data-filter="bidang">
                         <div class="flex items-center justify-between mb-1">
@@ -366,11 +521,11 @@
                                 Reset
                             </button>
                         </div>
-                        <button type="button" onclick="toggleMultiDropdown('bidang', event)" class="w-full flex items-center justify-between bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="toggleMultiDropdown('bidang', event)" class="w-full flex items-center justify-between mac-glass-inset text-slate-700 dark:text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
                             <span id="label-filter-bidang" class="truncate text-left">Semua Bidang</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-bidang" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-xl z-30 p-2 max-h-60 overflow-y-auto space-y-1">
+                        <div id="dropdown-bidang" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -383,11 +538,11 @@
                                 Reset
                             </button>
                         </div>
-                        <button type="button" onclick="toggleMultiDropdown('status', event)" class="w-full flex items-center justify-between bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="toggleMultiDropdown('status', event)" class="w-full flex items-center justify-between mac-glass-inset text-slate-700 dark:text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
                             <span id="label-filter-status" class="truncate text-left">Semua Status</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-status" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-xl z-30 p-2 max-h-60 overflow-y-auto space-y-1">
+                        <div id="dropdown-status" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -400,11 +555,11 @@
                                 Reset
                             </button>
                         </div>
-                        <button type="button" onclick="toggleMultiDropdown('aktif', event)" class="w-full flex items-center justify-between bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="toggleMultiDropdown('aktif', event)" class="w-full flex items-center justify-between mac-glass-inset text-slate-700 dark:text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
                             <span id="label-filter-aktif" class="truncate text-left">Semua Status Aktif</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-aktif" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-xl z-30 p-2 max-h-60 overflow-y-auto space-y-1">
+                        <div id="dropdown-aktif" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
@@ -417,36 +572,36 @@
                                 Reset
                             </button>
                         </div>
-                        <button type="button" onclick="toggleMultiDropdown('level', event)" class="w-full flex items-center justify-between bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button type="button" onclick="toggleMultiDropdown('level', event)" class="w-full flex items-center justify-between mac-glass-inset text-slate-700 dark:text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all">
                             <span id="label-filter-level" class="truncate text-left">Semua Level</span>
                             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 ml-2 shrink-0"></i>
                         </button>
-                        <div id="dropdown-level" class="hidden absolute left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-xl z-30 p-2 max-h-60 overflow-y-auto space-y-1">
+                        <div id="dropdown-level" class="hidden absolute left-0 right-0 mt-1.5 mac-glass-dropdown rounded-2xl z-30 p-2 max-h-60 overflow-y-auto space-y-1 animate-modal-pop">
                             <!-- Checkboxes populated dynamically -->
                         </div>
                     </div>
                 </div>
 
                 <!-- Active Filter Tags Container -->
-                <div id="active-filter-tags" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-700/50">
+                <div id="active-filter-tags" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/50 dark:border-white/10">
                     <!-- Filter badges rendered dynamically -->
                 </div>
             </section>
 
             <!-- Table Container -->
-            <section class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
-                <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-800/50">
-                    <div class="flex items-center space-x-2">
+            <section class="mac-glass rounded-3xl overflow-hidden flex flex-col">
+                <div class="px-6 py-4 border-b border-slate-200/50 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/30 dark:bg-slate-800/30">
+                    <div class="flex items-center space-x-2.5">
                         <h2 class="text-sm font-bold text-slate-800 dark:text-white">Daftar Pegawai</h2>
-                        <span id="showing-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+                        <span id="showing-badge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20">
                             0 Data
                         </span>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
                         <div class="flex items-center space-x-1.5">
                             <span>Urutkan:</span>
-                            <select id="sort-select" onchange="handleSortDropdown()" class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1 text-xs focus:ring-brand-500">
+                            <select id="sort-select" onchange="handleSortDropdown()" class="mac-glass-inset text-slate-700 dark:text-slate-200 rounded-xl px-2.5 py-1 text-xs focus:ring-2 focus:ring-brand-500">
                                 <option value="No:asc">No (Terkecil)</option>
                                 <option value="No:desc">No (Terbesar)</option>
                                 <option value="Nama:asc">Nama (A - Z)</option>
@@ -468,7 +623,7 @@
 
                         <div class="flex items-center space-x-1.5">
                             <span>Tampilkan:</span>
-                            <select id="page-size" onchange="changePageSize()" class="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1 text-xs focus:ring-brand-500">
+                            <select id="page-size" onchange="changePageSize()" class="mac-glass-inset text-slate-700 dark:text-slate-200 rounded-xl px-2.5 py-1 text-xs focus:ring-2 focus:ring-brand-500">
                                 <option value="10">10</option>
                                 <option value="25" selected>25</option>
                                 <option value="50">50</option>
@@ -482,66 +637,66 @@
                 <div class="overflow-x-auto min-h-[380px] relative">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr class="bg-slate-100/80 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 select-none">
-                                <th class="py-3 px-4 w-14 text-center cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('No')">
+                            <tr class="bg-slate-100/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200/50 dark:border-white/10 select-none">
+                                <th class="py-3.5 px-4 w-14 text-center cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('No')">
                                     <div class="inline-flex items-center justify-center gap-1">
                                         <span>No</span>
                                         <i id="sort-icon-No" class="fa-solid fa-sort-up text-brand-600 dark:text-brand-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('Nama')">
+                                <th class="py-3.5 px-4 cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('Nama')">
                                     <div class="inline-flex items-center gap-1">
                                         <span>Nama</span>
                                         <i id="sort-icon-Nama" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('NIP')">
+                                <th class="py-3.5 px-4 cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('NIP')">
                                     <div class="inline-flex items-center gap-1">
                                         <span>NIP</span>
                                         <i id="sort-icon-NIP" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('Jabatan')">
+                                <th class="py-3.5 px-4 cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('Jabatan')">
                                     <div class="inline-flex items-center gap-1">
                                         <span>Jabatan</span>
                                         <i id="sort-icon-Jabatan" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('Bidang')">
+                                <th class="py-3.5 px-4 cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('Bidang')">
                                     <div class="inline-flex items-center gap-1">
                                         <span>Bidang / Tim</span>
                                         <i id="sort-icon-Bidang" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('StatusPegawai')">
+                                <th class="py-3.5 px-4 cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('StatusPegawai')">
                                     <div class="inline-flex items-center gap-1">
                                         <span>Status</span>
                                         <i id="sort-icon-StatusPegawai" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 text-center cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors" onclick="sortTable('StatusAktif')">
+                                <th class="py-3.5 px-4 text-center cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors" onclick="sortTable('StatusAktif')">
                                     <div class="inline-flex items-center justify-center gap-1">
                                         <span>Aktif</span>
                                         <i id="sort-icon-StatusAktif" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 text-center cursor-pointer hover:bg-slate-200/60 dark:hover:bg-slate-600/50 transition-colors whitespace-nowrap" onclick="sortTable('TanggalPensiun')">
+                                <th class="py-3.5 px-4 text-center cursor-pointer hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors whitespace-nowrap" onclick="sortTable('TanggalPensiun')">
                                     <div class="inline-flex items-center justify-center gap-1">
                                         <span>Tgl Pensiun</span>
                                         <i id="sort-icon-TanggalPensiun" class="fa-solid fa-sort text-slate-400"></i>
                                     </div>
                                 </th>
-                                <th class="py-3 px-4 text-center w-20">Aksi</th>
+                                <th class="py-3.5 px-4 text-center w-20">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="table-body" class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-700 dark:text-slate-200">
+                        <tbody id="table-body" class="divide-y divide-slate-200/40 dark:divide-white/5 text-slate-700 dark:text-slate-200">
                             <!-- Dynamic Rows -->
                         </tbody>
                     </table>
 
-                    <div id="loading-spinner" class="absolute inset-0 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm flex flex-col items-center justify-center space-y-3 z-10 hidden">
+                    <div id="loading-spinner" class="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md flex flex-col items-center justify-center space-y-3 z-10 hidden">
                         <div class="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
-                        <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Memuat data...</p>
+                        <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Menyinkronkan data...</p>
                     </div>
 
                     <div id="empty-state" class="hidden p-12 text-center text-slate-500 dark:text-slate-400">
@@ -550,7 +705,7 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+                <div class="px-6 py-3.5 border-t border-slate-200/50 dark:border-white/10 bg-white/30 dark:bg-slate-800/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
                     <div id="pagination-info">Menampilkan 0 data</div>
                     <div class="flex items-center space-x-1" id="pagination-buttons"></div>
                 </div>
@@ -561,18 +716,20 @@
         <!-- VIEW 3: DATA PER JABATAN                   -->
         <!-- ========================================== -->
         <div id="view-jabatan" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="mac-glass rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-briefcase text-brand-600 dark:text-brand-400"></i>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </span>
                         Data Pegawai per Jabatan / Level
                     </h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Klik salah satu card kategori level di bawah untuk memfilter data pada tabel tunggal.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Klik salah satu card kategori level di bawah untuk memfilter data pada tabel tunggal.</p>
                 </div>
                 <div class="flex items-center gap-3 w-full sm:w-auto">
                     <div class="relative flex-1 sm:w-64">
-                        <input type="text" id="jabatan-search" oninput="renderJabatanView()" placeholder="Cari Pegawai / Jabatan..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                        <input type="text" id="jabatan-search" oninput="renderJabatanView()" placeholder="Cari Pegawai / Jabatan..." class="w-full pl-9 pr-3 py-2.5 text-xs mac-glass-inset text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
                     </div>
                 </div>
             </div>
@@ -583,7 +740,7 @@
             </div>
 
             <!-- Single Table Container -->
-            <div id="jabatan-table-card" class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+            <div id="jabatan-table-card" class="mac-glass rounded-3xl overflow-hidden">
                 <!-- Dynamically populated single category table -->
             </div>
         </div>
@@ -592,17 +749,19 @@
         <!-- VIEW 4: DATA PER BIDANG                    -->
         <!-- ========================================== -->
         <div id="view-bidang" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="mac-glass rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-sitemap text-brand-600 dark:text-brand-400"></i>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-sitemap"></i>
+                        </span>
                         Data Pegawai per Bidang
                     </h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Menampilkan daftar unit bidang beserta daftar anggota pegawai didalamnya.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Menampilkan daftar unit bidang beserta daftar anggota pegawai didalamnya.</p>
                 </div>
                 <div class="relative w-full sm:w-64">
-                    <input type="text" id="bidang-search" oninput="renderBidangView()" placeholder="Cari Bidang..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                    <input type="text" id="bidang-search" oninput="renderBidangView()" placeholder="Cari Bidang..." class="w-full pl-9 pr-3 py-2.5 text-xs mac-glass-inset text-slate-800 dark:text-slate-100 placeholder-slate-400 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
                 </div>
             </div>
 
@@ -615,16 +774,18 @@
         <!-- VIEW 5: DATA PEGAWAI PENSIUN               -->
         <!-- ========================================== -->
         <div id="view-pensiun" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="mac-glass rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-user-clock text-amber-500"></i>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </span>
                         Daftar Pegawai Pensiun (Diurutkan Terdekat)
                     </h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Prediksi hitung mundur sisa masa bakti sebelum memasuki Batas Usia Pensiun (BUP) dihitung per hari ini.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prediksi hitung mundur sisa masa bakti sebelum memasuki Batas Usia Pensiun (BUP) dihitung per hari ini.</p>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <select id="filter-pensiun-kriteria" onchange="renderPensiunView()" class="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-xl p-2.5 focus:ring-brand-500">
+                    <select id="filter-pensiun-kriteria" onchange="renderPensiunView()" class="mac-glass-inset text-slate-700 dark:text-slate-200 text-xs rounded-2xl p-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
                         <option value="all" selected>Semua Pegawai Pensiun</option>
                         <option value="1year">Pensiun &lt; 1 Tahun</option>
                         <option value="2year">Pensiun 1 - 2 Tahun</option>
@@ -634,11 +795,11 @@
             </div>
 
             <!-- Pensiun Cards / Table -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+            <div class="mac-glass rounded-3xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr class="bg-slate-100/80 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                            <tr class="bg-slate-100/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200/50 dark:border-white/10">
                                 <th class="py-3.5 px-4 w-12 text-center">No</th>
                                 <th class="py-3.5 px-4">Nama / NIP</th>
                                 <th class="py-3.5 px-4">Jabatan & Bidang</th>
@@ -648,7 +809,7 @@
                                 <th class="py-3.5 px-4 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="pensiun-table-body" class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-700 dark:text-slate-200">
+                        <tbody id="pensiun-table-body" class="divide-y divide-slate-200/40 dark:divide-white/5 text-slate-700 dark:text-slate-200">
                             <!-- Populated dynamically -->
                         </tbody>
                     </table>
@@ -664,44 +825,44 @@
         <!-- VIEW 6: ABOUT SISTEM                       -->
         <!-- ========================================== -->
         <div id="view-about" class="hidden space-y-6">
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-6">
-                <div class="flex items-center space-x-4 border-b border-slate-100 dark:border-slate-700 pb-5">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-brand-500/30">
+            <div class="mac-glass rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex items-center space-x-4 border-b border-slate-200/50 dark:border-white/10 pb-6">
+                    <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-xl shadow-brand-500/30 ring-1 ring-white/40">
                         <i class="fa-solid fa-server"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Dashboard Management Data Pegawai v2.0</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sistem Pengelolaan & Visualisasi Data Pegawai Terintegrasi Google Spreadsheet</p>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Dashboard Management Data Pegawai v2.5</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sistem Pengelolaan & Visualisasi Data Pegawai Terintegrasi Google Spreadsheet — macOS Glassmorphism Edition</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 dark:text-slate-300">
-                    <div class="space-y-3">
+                    <div class="space-y-3 mac-glass-inset p-5 rounded-2xl">
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <i class="fa-solid fa-circle-check text-emerald-500"></i> Fitur Utama Sistem
                         </h3>
-                        <ul class="space-y-2 list-disc list-inside text-slate-600 dark:text-slate-400">
+                        <ul class="space-y-2.5 list-disc list-inside text-slate-600 dark:text-slate-300">
                             <li><strong>Live Google Spreadsheet Integration</strong>: Sinkronisasi data otomatis langsung dari cloud spreadsheet dengan tombol Update Data.</li>
                             <li><strong>Perhitungan Pensiun Otomatis</strong>: Estimasi waktu hitung mundur sisa masa bakti pegawai berdasarkan BUP.</li>
-                            <li><strong>Dark & Light Mode</strong>: Dukungan tampilan mode gelap dan terang demi kenyamanan penglihatan.</li>
-                            <li><strong>Filter & Multi-Export</strong>: Menyaring data dinamis dan ekspor ke Excel siap cetak.</li>
+                            <li><strong>macOS Glass UI & Dark Mode</strong>: Efek transparansi kaca modern yang adaptif terhadap tema terang maupun gelap.</li>
+                            <li><strong>Filter Multi-Select & Multi-Export</strong>: Menyaring data dinamis dengan banyak kriteria sekaligus dan ekspor ke Excel siap cetak.</li>
                         </ul>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-3 mac-glass-inset p-5 rounded-2xl">
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <i class="fa-solid fa-book-open text-brand-500"></i> Sumber Data Google Spreadsheet
                         </h3>
-                        <p class="text-slate-600 dark:text-slate-400">Sistem terhubung langsung ke spreadsheet master. Klik tombol <strong>Update Data</strong> pada pojok kanan atas navigasi untuk memperbarui data pegawai terkini secara real-time.</p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Sistem terhubung langsung ke spreadsheet master. Klik tombol <strong>Update Data</strong> pada pojok kanan atas navigasi untuk memperbarui data pegawai terkini secara real-time.</p>
                     </div>
                 </div>
 
-                <div class="p-4 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-200 dark:border-slate-700 text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="p-4 mac-glass-inset rounded-2xl text-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="w-full sm:w-auto overflow-hidden">
                         <span class="font-bold text-slate-800 dark:text-slate-200">Status Sumber Data Aktif:</span>
-                        <p class="text-slate-500 dark:text-slate-400 truncate max-w-md" id="about-source-url">-</p>
+                        <p class="text-slate-500 dark:text-slate-400 truncate max-w-md mt-0.5" id="about-source-url">-</p>
                     </div>
-                    <button onclick="fetchData()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium whitespace-nowrap">
+                    <button onclick="fetchData()" class="px-4 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white rounded-xl font-semibold whitespace-nowrap shadow-md active:scale-95 transition-all">
                         <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Update Data
                     </button>
                 </div>
@@ -710,21 +871,20 @@
 
     </main>
 
-    <!-- Footer Sederhana agar tampilan bawah lebih rapi di Dark & Light Mode -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-4 mt-auto transition-colors duration-200">
+    <!-- Footer Glass -->
+    <footer class="mac-glass-header border-t border-slate-200/40 dark:border-white/5 py-4 mt-auto transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 gap-2">
             <p>&copy; 2026 Dashboard Data Pegawai. Seluruh hak cipta dilindungi.</p>
-            <p>Terintegrasi Google Sheets &bull; Tema Adaptif</p>
+            <p>Terintegrasi Google Sheets &bull; macOS Glass UI</p>
         </div>
     </footer>
 
-    <!-- Modals and Overlays -->
-    <!-- Modal Detail Pegawai -->
-    <div id="modal-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 relative max-h-[90vh] overflow-y-auto">
-            <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-700 pb-4">
-                <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 font-bold flex items-center justify-center text-lg border border-brand-200 dark:border-brand-700" id="detail-avatar">
+    <!-- Modals and Overlays (macOS Sheet Style) -->
+    <div id="modal-detail" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 transition-opacity">
+        <div class="mac-glass animate-modal-pop rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between border-b border-slate-200/50 dark:border-white/10 pb-4">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500/20 to-indigo-500/20 text-brand-700 dark:text-brand-300 font-bold flex items-center justify-center text-lg border border-brand-500/30 shadow-inner" id="detail-avatar">
                         PE
                     </div>
                     <div>
@@ -742,70 +902,72 @@
                         </div>
                     </div>
                 </div>
-                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full mac-glass-inset flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Jabatan</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-jabatan">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Pangkat / Golongan</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-pangkat">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Status Kepegawaian</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-status-pegawai">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Status Aktif</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-status-aktif">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Bidang</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-bidang">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Tim</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-tim">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Level</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-level">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Tanggal Lahir</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-tgl-lahir">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">BUP (Batas Usia Pensiun)</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-bup">-</p>
                 </div>
-                <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700">
+                <div class="p-3.5 mac-glass-inset rounded-2xl">
                     <p class="text-slate-400 font-medium">Tanggal Pensiun</p>
                     <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-tgl-pensiun">-</p>
                 </div>
             </div>
 
-            <div class="p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-700 text-xs">
+            <div class="p-3.5 mac-glass-inset rounded-2xl text-xs">
                 <p class="text-slate-400 font-medium">Keterangan</p>
                 <p class="font-semibold text-slate-800 dark:text-slate-100 mt-0.5" id="detail-keterangan">-</p>
             </div>
 
             <div class="flex justify-end pt-2">
-                <button onclick="closeDetailModal()" class="px-4 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-medium transition-colors">
+                <button onclick="closeDetailModal()" class="px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 rounded-xl text-xs font-semibold shadow-md transition-all active:scale-95">
                     Tutup
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification Overlay -->
-    <div id="toast-message" class="fixed bottom-5 right-5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs px-4 py-3 rounded-xl shadow-2xl hidden z-50 flex items-center space-x-2 border border-slate-700 dark:border-slate-300">
-        <i class="fa-solid fa-circle-info text-brand-400 dark:text-brand-600"></i>
+    <!-- Toast Notification Overlay (macOS Notification Banner) -->
+    <div id="toast-message" class="fixed bottom-5 right-5 mac-glass text-slate-800 dark:text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-2xl hidden z-50 flex items-center space-x-2.5 animate-modal-pop">
+        <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+            <i class="fa-solid fa-circle-info"></i>
+        </span>
         <span id="toast-text">Pesan Notifikasi</span>
     </div>
 
@@ -825,7 +987,7 @@
         let sortDirection = 'asc';
         let selectedJabatanCategory = 'all';
 
-        // Multi-select filter state (menggunakan Set agar mendukung lebih dari 1 pilihan)
+        // Multi-select filter state
         const selectedFilters = {
             bidang: new Set(),
             status: new Set(),
@@ -842,10 +1004,12 @@
 
         let chartBidangInstance = null;
         let chartStatusInstance = null;
+        let scrollObserver = null;
 
         // Initialize App
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
+            initScrollAnimations();
             initApp();
 
             // Tutup dropdown multi-select ketika klik di luar area filter
@@ -855,6 +1019,25 @@
                 }
             });
         });
+
+        // IntersectionObserver untuk Animasi Smooth Scroll Reveal
+        function initScrollAnimations() {
+            if (scrollObserver) scrollObserver.disconnect();
+            scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.08,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                scrollObserver.observe(el);
+            });
+        }
 
         function initTheme() {
             const savedTheme = localStorage.getItem('app_theme') || 'light';
@@ -877,7 +1060,7 @@
             fetchData();
         }
 
-        // Navigasi Tab
+        // Navigasi Tab dengan Animasi Smooth
         function switchTab(tabId) {
             activeTab = tabId;
             const tabs = ['dashboard', 'pegawai', 'jabatan', 'bidang', 'pensiun', 'about'];
@@ -887,17 +1070,23 @@
                 const tabBtn = document.getElementById(`tab-${t}`);
 
                 if (t === tabId) {
-                    if (view) view.classList.remove('hidden');
-                    if (tabBtn) tabBtn.className = "nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/50 shadow-sm";
+                    if (view) {
+                        view.classList.remove('hidden');
+                        view.classList.remove('animate-mac-view');
+                        void view.offsetWidth;
+                        view.classList.add('animate-mac-view');
+                    }
+                    if (tabBtn) tabBtn.className = "nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm scale-[1.02]";
                 } else {
                     if (view) view.classList.add('hidden');
-                    if (tabBtn) tabBtn.className = "nav-tab inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800";
+                    if (tabBtn) tabBtn.className = "nav-tab inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/40";
                 }
             });
 
             if (tabId === 'jabatan') renderJabatanView();
             if (tabId === 'bidang') renderBidangView();
             if (tabId === 'pensiun') renderPensiunView();
+            setTimeout(initScrollAnimations, 50);
         }
 
         // Form Search di Halaman Utama (Dashboard)
@@ -906,13 +1095,11 @@
             const dashInput = document.getElementById('dashboard-search-input');
             const searchVal = dashInput ? dashInput.value.trim() : '';
 
-            // Sinkronkan kata kunci ke input pencarian Data Pegawai
             const mainSearchInput = document.getElementById('search-input');
             if (mainSearchInput) {
                 mainSearchInput.value = searchVal;
             }
 
-            // Terapkan filter dan berpindah tab secara otomatis
             applyFilters();
             switchTab('pegawai');
         }
@@ -1039,6 +1226,7 @@
             if (activeTab === 'jabatan') renderJabatanView();
             if (activeTab === 'pensiun') renderPensiunView();
             if (activeTab === 'bidang') renderBidangView();
+            setTimeout(initScrollAnimations, 50);
         }
 
         function loadFallbackData() {
@@ -1082,7 +1270,6 @@
             const dropdown = document.getElementById(`dropdown-${filterKey}`);
             if (!dropdown) return;
 
-            // Pertahankan pilihan yang masih valid setelah update data
             const validSet = new Set(values);
             selectedFilters[filterKey].forEach(val => {
                 if (!validSet.has(val)) selectedFilters[filterKey].delete(val);
@@ -1094,8 +1281,8 @@
             }
 
             const headerHtml = `
-                <div class="flex items-center justify-between px-2 py-1 border-b border-slate-100 dark:border-slate-700 mb-1 text-[11px]">
-                    <button type="button" onclick="selectAllFilter('${filterKey}', ${JSON.stringify(values).replace(/"/g, '&quot;')})" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Pilih Semua</button>
+                <div class="flex items-center justify-between px-2 py-1.5 border-b border-slate-200/50 dark:border-white/10 mb-1 text-[11px]">
+                    <button type="button" onclick="selectAllFilter('${filterKey}', ${JSON.stringify(values).replace(/"/g, '&quot;')})" class="text-brand-600 dark:text-brand-400 hover:underline font-semibold">Pilih Semua</button>
                     <button type="button" onclick="clearSingleFilter('${filterKey}')" class="text-slate-400 hover:text-rose-500 font-medium">Hapus</button>
                 </div>
             `;
@@ -1103,7 +1290,7 @@
             const itemsHtml = values.map(v => {
                 const isChecked = selectedFilters[filterKey].has(v) ? 'checked' : '';
                 return `
-                    <label class="flex items-center space-x-2.5 px-2 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/70 cursor-pointer text-xs text-slate-700 dark:text-slate-200 select-none">
+                    <label class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-xl hover:bg-brand-500/10 dark:hover:bg-white/10 cursor-pointer text-xs text-slate-700 dark:text-slate-200 select-none transition-colors">
                         <input type="checkbox" value="${escapeHtml(v)}" ${isChecked} onchange="toggleFilterOption('${filterKey}', '${escapeJs(v)}')" class="rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500 bg-white dark:bg-slate-700">
                         <span class="truncate" title="${escapeHtml(v)}">${escapeHtml(v)}</span>
                     </label>
@@ -1206,8 +1393,8 @@
             Object.keys(selectedFilters).forEach(key => {
                 selectedFilters[key].forEach(val => {
                     tags.push(`
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
-                            <span class="text-slate-400 dark:text-slate-400">${FILTER_LABELS[key]}:</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20">
+                            <span class="opacity-70">${FILTER_LABELS[key]}:</span>
                             <span>${escapeHtml(val)}</span>
                             <button type="button" onclick="removeFilterBadge('${key}', '${escapeJs(val)}')" class="hover:text-rose-500 ml-0.5 focus:outline-none" title="Hapus filter">
                                 <i class="fa-solid fa-xmark"></i>
@@ -1219,7 +1406,7 @@
 
             if (tags.length > 0) {
                 const resetAllBtn = `
-                    <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors ml-auto">
+                    <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/25 transition-colors ml-auto">
                         <i class="fa-solid fa-trash-can text-[10px]"></i>
                         <span>Reset Semua Filter (${tags.length})</span>
                     </button>
@@ -1414,31 +1601,6 @@
             return { text, status, daysLeft: totalDays, years, months, days };
         }
 
-        function sortTable(column) {
-            if (sortColumn === column) {
-                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
-            } else {
-                sortColumn = column;
-                sortDirection = 'asc';
-            }
-
-            filteredPegawaiData.sort((a, b) => {
-                let valA = a[column] || '';
-                let valB = b[column] || '';
-
-                if (column === 'No') {
-                    valA = parseInt(valA) || 0;
-                    valB = parseInt(valB) || 0;
-                }
-
-                if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
-                if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
-                return 0;
-            });
-
-            renderTable();
-        }
-
         function renderTable() {
             const tbody = document.getElementById('table-body');
             const emptyState = document.getElementById('empty-state');
@@ -1465,23 +1627,23 @@
 
             pageData.forEach((p, index) => {
                 const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50/80 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-100 dark:border-slate-700/50";
+                tr.className = "hover:bg-white/60 dark:hover:bg-slate-700/40 transition-colors duration-150";
 
                 const isAktif = p.StatusAktif.toLowerCase().includes('aktif') && !p.StatusAktif.toLowerCase().includes('non');
                 const badgeAktif = isAktif 
-                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800"><i class="fa-solid fa-circle text-[6px] mr-1 text-emerald-500"></i>${escapeHtml(p.StatusAktif)}</span>`
-                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800"><i class="fa-solid fa-circle text-[6px] mr-1 text-rose-500"></i>${escapeHtml(p.StatusAktif)}</span>`;
+                    ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"><i class="fa-solid fa-circle text-[6px] mr-1.5 text-emerald-500"></i>${escapeHtml(p.StatusAktif)}</span>`
+                    : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/20"><i class="fa-solid fa-circle text-[6px] mr-1.5 text-rose-500"></i>${escapeHtml(p.StatusAktif)}</span>`;
 
-                let badgeStatus = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">${escapeHtml(p.StatusPegawai)}</span>`;
+                let badgeStatus = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-500/15 text-slate-700 dark:text-slate-300">${escapeHtml(p.StatusPegawai)}</span>`;
                 if (p.StatusPegawai.toUpperCase().includes('PNS')) {
-                    badgeStatus = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">${escapeHtml(p.StatusPegawai)}</span>`;
+                    badgeStatus = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">${escapeHtml(p.StatusPegawai)}</span>`;
                 } else if (p.StatusPegawai.toUpperCase().includes('PPPK')) {
-                    badgeStatus = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">${escapeHtml(p.StatusPegawai)}</span>`;
+                    badgeStatus = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/20">${escapeHtml(p.StatusPegawai)}</span>`;
                 }
 
                 tr.innerHTML = `
-                    <td class="py-3 px-4 text-center font-medium text-slate-400">${startIdx + index + 1}</td>
-                    <td class="py-3 px-4">
+                    <td class="py-3.5 px-4 text-center font-medium text-slate-400">${startIdx + index + 1}</td>
+                    <td class="py-3.5 px-4">
                         <div class="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
                             <span>${escapeHtml(p.Nama)}</span>
                             <button onclick="copyToClipboard('${escapeJs(p.Nama)}', 'Nama')" class="text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" title="Salin Nama">
@@ -1493,25 +1655,25 @@
                             ${p.NIP && p.NIP !== '-' ? `<button onclick="copyToClipboard('${escapeJs(p.NIP)}', 'NIP')" class="text-slate-400 hover:text-brand-600" title="Salin NIP"><i class="fa-regular fa-copy text-[10px]"></i></button>` : ''}
                         </div>
                     </td>
-                    <td class="py-3 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
                             <span>${escapeHtml(p.NIP)}</span>
                             ${p.NIP && p.NIP !== '-' ? `<button onclick="copyToClipboard('${escapeJs(p.NIP)}', 'NIP')" class="text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" title="Salin NIP"><i class="fa-regular fa-copy text-[11px]"></i></button>` : ''}
                         </div>
                     </td>
-                    <td class="py-3 px-4">
+                    <td class="py-3.5 px-4">
                         <div class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.Jabatan)}</div>
                         <div class="text-[11px] text-slate-400">${escapeHtml(p.Pangkat)}</div>
                     </td>
-                    <td class="py-3 px-4">
+                    <td class="py-3.5 px-4">
                         <div class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.Bidang)}</div>
                         <div class="text-[11px] text-slate-400">${escapeHtml(p.Tim)}</div>
                     </td>
-                    <td class="py-3 px-4">${badgeStatus}</td>
-                    <td class="py-3 px-4 text-center">${badgeAktif}</td>
-                    <td class="py-3 px-4 text-center text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(p.TanggalPensiun)}</td>
-                    <td class="py-3 px-4 text-center">
-                        <button onclick="openDetailModal(${startIdx + index})" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/40 transition-colors" title="Lihat Detail">
+                    <td class="py-3.5 px-4">${badgeStatus}</td>
+                    <td class="py-3.5 px-4 text-center">${badgeAktif}</td>
+                    <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(p.TanggalPensiun)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="openDetailModal(${startIdx + index})" class="p-2 rounded-xl text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-500/15 transition-all active:scale-90" title="Lihat Detail">
                             <i class="fa-solid fa-eye text-sm"></i>
                         </button>
                     </td>
@@ -1532,7 +1694,7 @@
             if (totalPages <= 1) return;
 
             const prevBtn = document.createElement('button');
-            prevBtn.className = `px-2.5 py-1 rounded-lg border text-xs font-medium ${currentPage === 1 ? 'border-slate-200 dark:border-slate-700 text-slate-300 dark:text-slate-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+            prevBtn.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${currentPage === 1 ? 'text-slate-300 dark:text-slate-600' : 'mac-glass-inset text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}`;
             prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left"></i>`;
             prevBtn.disabled = currentPage === 1;
             prevBtn.onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
@@ -1541,7 +1703,7 @@
             for (let i = 1; i <= totalPages; i++) {
                 if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
                     const btn = document.createElement('button');
-                    btn.className = `px-2.5 py-1 rounded-lg border text-xs font-medium ${i === currentPage ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+                    btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${i === currentPage ? 'bg-brand-600 text-white shadow-sm' : 'mac-glass-inset text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}`;
                     btn.textContent = i;
                     btn.onclick = () => { currentPage = i; renderTable(); };
                     container.appendChild(btn);
@@ -1554,7 +1716,7 @@
             }
 
             const nextBtn = document.createElement('button');
-            nextBtn.className = `px-2.5 py-1 rounded-lg border text-xs font-medium ${currentPage === totalPages ? 'border-slate-200 dark:border-slate-700 text-slate-300 dark:text-slate-600' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+            nextBtn.className = `px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all ${currentPage === totalPages ? 'text-slate-300 dark:text-slate-600' : 'mac-glass-inset text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700'}`;
             nextBtn.innerHTML = `<i class="fa-solid fa-chevron-right"></i>`;
             nextBtn.disabled = currentPage === totalPages;
             nextBtn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTable(); } };
@@ -1568,13 +1730,13 @@
         }
 
         const JABATAN_CATEGORIES = [
-            { id: '0', title: '0 - Kadis/Sekdis', color: 'bg-rose-500', badgeClass: 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' },
-            { id: '1', title: '1 - Kepala Bidang', color: 'bg-indigo-500', badgeClass: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800' },
-            { id: '2', title: '2 - Ketua Tim / Kasubag / kasubag tu / kepala upt', color: 'bg-sky-500', badgeClass: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800' },
-            { id: '3', title: '3 - Anggota (PNS)', color: 'bg-emerald-500', badgeClass: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' },
-            { id: '4', title: '4 - Anggota (PPPK)', color: 'bg-amber-500', badgeClass: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
-            { id: '5', title: '5 - Anggota (PPPK PW)', color: 'bg-teal-500', badgeClass: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800' },
-            { id: '6', title: '6 - Anggota (OS)', color: 'bg-purple-500', badgeClass: 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800' }
+            { id: '0', title: '0 - Kadis/Sekdis', color: 'bg-rose-500', badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/20' },
+            { id: '1', title: '1 - Kepala Bidang', color: 'bg-indigo-500', badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/20' },
+            { id: '2', title: '2 - Ketua Tim / Kasubag / kasubag tu / kepala upt', color: 'bg-sky-500', badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/20' },
+            { id: '3', title: '3 - Anggota (PNS)', color: 'bg-emerald-500', badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20' },
+            { id: '4', title: '4 - Anggota (PPPK)', color: 'bg-amber-500', badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20' },
+            { id: '5', title: '5 - Anggota (PPPK PW)', color: 'bg-teal-500', badgeClass: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/20' },
+            { id: '6', title: '6 - Anggota (OS)', color: 'bg-purple-500', badgeClass: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/20' }
         ];
 
         function selectJabatanCategory(catId) {
@@ -1633,7 +1795,7 @@
             });
 
             const allCategoryCards = [
-                { id: 'all', title: 'Semua Level', color: 'bg-brand-600', badgeClass: 'bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-800' },
+                { id: 'all', title: 'Semua Level', color: 'bg-brand-600', badgeClass: 'bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/20' },
                 ...JABATAN_CATEGORIES
             ];
 
@@ -1647,14 +1809,14 @@
 
                 const isActive = selectedJabatanCategory === cat.id;
                 const activeStyle = isActive 
-                    ? 'ring-2 ring-brand-500 border-brand-500 bg-brand-50/60 dark:bg-brand-950/50 shadow-md scale-[1.02]' 
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600';
+                    ? 'ring-2 ring-brand-500 bg-white/90 dark:bg-slate-800/95 shadow-lg scale-[1.03]' 
+                    : 'mac-glass hover:scale-[1.02]';
 
                 return `
-                    <button onclick="selectJabatanCategory('${cat.id}')" class="text-left rounded-2xl p-3 border transition-all cursor-pointer flex items-center space-x-2.5 ${activeStyle}">
-                        <div class="w-3 h-8 rounded-full ${cat.color} shrink-0"></div>
+                    <button onclick="selectJabatanCategory('${cat.id}')" class="text-left rounded-2xl p-3.5 transition-all duration-200 cursor-pointer flex items-center space-x-2.5 ${activeStyle}">
+                        <div class="w-2.5 h-8 rounded-full ${cat.color} shrink-0"></div>
                         <div class="overflow-hidden">
-                            <p class="text-[10px] font-bold ${isActive ? 'text-brand-700 dark:text-brand-300' : 'text-slate-400'} uppercase truncate" title="${escapeHtml(cat.title)}">${escapeHtml(cat.title)}</p>
+                            <p class="text-[10px] font-bold ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'} uppercase truncate" title="${escapeHtml(cat.title)}">${escapeHtml(cat.title)}</p>
                             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">${count}</h4>
                         </div>
                     </button>
@@ -1663,7 +1825,7 @@
 
             let displayMembers = [];
             let activeCatTitle = "Semua Level / Jabatan";
-            let activeBadgeClass = "bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-800";
+            let activeBadgeClass = "bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/20";
 
             if (selectedJabatanCategory === 'all') {
                 displayMembers = [...rawPegawaiData];
@@ -1687,9 +1849,9 @@
             }
 
             const rowsHtml = displayMembers.length > 0 ? displayMembers.map((p, idx) => `
-                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700/50">
-                    <td class="py-3 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
-                    <td class="py-3 px-4">
+                <tr class="hover:bg-white/60 dark:hover:bg-slate-700/40 transition-colors">
+                    <td class="py-3.5 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
+                    <td class="py-3.5 px-4">
                         <div class="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
                             <span>${escapeHtml(p.Nama)}</span>
                             <button onclick="copyToClipboard('${escapeJs(p.Nama)}', 'Nama')" class="text-slate-400 hover:text-brand-600 dark:hover:text-brand-400" title="Salin Nama">
@@ -1697,20 +1859,20 @@
                             </button>
                         </div>
                     </td>
-                    <td class="py-3 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-400 whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
                             <span>${escapeHtml(p.NIP)}</span>
                             ${p.NIP && p.NIP !== '-' ? `<button onclick="copyToClipboard('${escapeJs(p.NIP)}', 'NIP')" class="text-slate-400 hover:text-brand-600 dark:hover:text-brand-400" title="Salin NIP"><i class="fa-regular fa-copy text-xs"></i></button>` : ''}
                         </div>
                     </td>
-                    <td class="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.Jabatan)}</td>
-                    <td class="py-3 px-4 text-slate-600 dark:text-slate-400">${escapeHtml(p.Bidang)}</td>
-                    <td class="py-3 px-4 text-slate-600 dark:text-slate-400">${escapeHtml(p.Level)}</td>
-                    <td class="py-3 px-4 text-center">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300">${escapeHtml(p.StatusPegawai)}</span>
+                    <td class="py-3.5 px-4 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(p.Jabatan)}</td>
+                    <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400">${escapeHtml(p.Bidang)}</td>
+                    <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400">${escapeHtml(p.Level)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-500/15 text-slate-700 dark:text-slate-300">${escapeHtml(p.StatusPegawai)}</span>
                     </td>
-                    <td class="py-3 px-4 text-center">
-                        <button onclick="openDetailModalByData('${escapeJs(p.NIP)}', '${escapeJs(p.Nama)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/40">
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="openDetailModalByData('${escapeJs(p.NIP)}', '${escapeJs(p.Nama)}')" class="p-2 rounded-xl text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-500/15 transition-all">
                             <i class="fa-solid fa-eye text-sm"></i>
                         </button>
                     </td>
@@ -1722,7 +1884,7 @@
             `;
 
             tableCard.innerHTML = `
-                <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-800/50">
+                <div class="px-6 py-4 border-b border-slate-200/50 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/30 dark:bg-slate-800/30">
                     <div class="flex items-center space-x-3">
                         <i class="fa-solid fa-list-check text-brand-600 dark:text-brand-400"></i>
                         <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">${escapeHtml(activeCatTitle)}</h3>
@@ -1735,18 +1897,18 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs border-collapse">
                         <thead>
-                            <tr class="bg-slate-100/80 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
-                                <th class="py-3 px-4 w-12 text-center">No</th>
-                                <th class="py-3 px-4">Nama</th>
-                                <th class="py-3 px-4">NIP</th>
-                                <th class="py-3 px-4">Jabatan</th>
-                                <th class="py-3 px-4">Bidang</th>
-                                <th class="py-3 px-4">Level</th>
-                                <th class="py-3 px-4 text-center">Status</th>
-                                <th class="py-3 px-4 text-center w-16">Aksi</th>
+                            <tr class="bg-slate-100/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider border-b border-slate-200/50 dark:border-white/10">
+                                <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                <th class="py-3.5 px-4">Nama</th>
+                                <th class="py-3.5 px-4">NIP</th>
+                                <th class="py-3.5 px-4">Jabatan</th>
+                                <th class="py-3.5 px-4">Bidang</th>
+                                <th class="py-3.5 px-4">Level</th>
+                                <th class="py-3.5 px-4 text-center">Status</th>
+                                <th class="py-3.5 px-4 text-center w-16">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-700 dark:text-slate-200">
+                        <tbody class="divide-y divide-slate-200/40 dark:divide-white/5 text-slate-700 dark:text-slate-200">
                             ${rowsHtml}
                         </tbody>
                     </table>
@@ -1771,22 +1933,23 @@
 
             if (keys.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full p-8 bg-white dark:bg-slate-800 rounded-2xl text-center text-slate-500 dark:text-slate-400">
+                    <div class="col-span-full p-8 mac-glass rounded-3xl text-center text-slate-500 dark:text-slate-400">
                         Tidak ada data bidang yang cocok.
                     </div>
                 `;
                 return;
             }
 
-            keys.forEach((bidangName) => {
+            keys.forEach((bidangName, idx) => {
                 const members = bidangMap[bidangName];
                 const activeCount = members.filter(m => m.StatusAktif.toLowerCase().includes('aktif') && !m.StatusAktif.toLowerCase().includes('non')).length;
 
                 const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4";
+                card.className = "mac-glass mac-card-hover rounded-3xl p-5 space-y-4 scroll-reveal";
+                card.style.transitionDelay = `${(idx % 4) * 60}ms`;
 
                 let membersListHtml = members.map((m, mIdx) => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-100 dark:border-slate-700/60 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                    <div class="flex items-center justify-between p-3 rounded-2xl mac-glass-inset text-xs hover:bg-white/80 dark:hover:bg-slate-700/60 transition-all">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-5 text-slate-400 font-semibold text-center text-[11px]">${mIdx + 1}</span>
                             <div>
@@ -1796,20 +1959,20 @@
                                         <i class="fa-regular fa-copy text-[10px]"></i>
                                     </button>
                                 </div>
-                                <div class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                <div class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
                                     <span>${escapeHtml(m.Jabatan)} • NIP: ${escapeHtml(m.NIP)}</span>
                                     ${m.NIP && m.NIP !== '-' ? `<button onclick="copyToClipboard('${escapeJs(m.NIP)}', 'NIP')" class="text-slate-400 hover:text-brand-600" title="Salin NIP"><i class="fa-regular fa-copy text-[10px]"></i></button>` : ''}
                                 </div>
                             </div>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-medium ${m.StatusPegawai.toUpperCase().includes('PNS') ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-300'}">${escapeHtml(m.StatusPegawai)}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${m.StatusPegawai.toUpperCase().includes('PNS') ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'bg-slate-500/15 text-slate-700 dark:text-slate-300'}">${escapeHtml(m.StatusPegawai)}</span>
                     </div>
                 `).join('');
 
                 card.innerHTML = `
-                    <div class="flex items-start justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
+                    <div class="flex items-start justify-between border-b border-slate-200/50 dark:border-white/10 pb-3.5">
                         <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-500/15 border border-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg">
                                 <i class="fa-solid fa-sitemap"></i>
                             </div>
                             <div>
@@ -1817,7 +1980,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">${members.length} Total Pegawai (${activeCount} Aktif)</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20">
                             ${members.length} Orang
                         </span>
                     </div>
@@ -1828,6 +1991,7 @@
                 `;
                 container.appendChild(card);
             });
+            setTimeout(initScrollAnimations, 50);
         }
 
         function handleSortDropdown() {
@@ -1939,15 +2103,15 @@
 
             filteredList.forEach((p, index) => {
                 const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50/80 dark:hover:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700/50";
+                tr.className = "hover:bg-white/60 dark:hover:bg-slate-700/40 transition-colors";
 
-                let countdownBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300">${p.countdown.text}</span>`;
+                let countdownBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-700 dark:text-slate-300">${p.countdown.text}</span>`;
                 if (p.countdown.status === 'critical') {
-                    countdownBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800"><i class="fa-solid fa-clock mr-1.5 text-rose-500 animate-pulse"></i>${p.countdown.text}</span>`;
+                    countdownBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25"><i class="fa-solid fa-clock mr-1.5 text-rose-500 animate-pulse"></i>${p.countdown.text}</span>`;
                 } else if (p.countdown.status === 'warning') {
-                    countdownBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-500"></i>${p.countdown.text}</span>`;
+                    countdownBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-amber-500"></i>${p.countdown.text}</span>`;
                 } else if (p.countdown.status === 'retired') {
-                    countdownBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400"><i class="fa-solid fa-check mr-1.5"></i>Sudah Pensiun</span>`;
+                    countdownBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-500/15 text-slate-600 dark:text-slate-400"><i class="fa-solid fa-check mr-1.5"></i>Sudah Pensiun</span>`;
                 }
 
                 let displayPensiunDate = p.TanggalPensiun && p.TanggalPensiun !== '-' 
@@ -1983,7 +2147,7 @@
                         ${countdownBadge}
                     </td>
                     <td class="py-3.5 px-4 text-center">
-                        <button onclick="openDetailModalByData('${escapeJs(p.NIP)}', '${escapeJs(p.Nama)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/40">
+                        <button onclick="openDetailModalByData('${escapeJs(p.NIP)}', '${escapeJs(p.Nama)}')" class="p-2 rounded-xl text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-500/15 transition-all">
                             <i class="fa-solid fa-eye text-sm"></i>
                         </button>
                     </td>
@@ -2006,8 +2170,8 @@
                     topBidangContainer.innerHTML = '<p class="text-slate-400">Tidak ada data bidang.</p>';
                 } else {
                     topBidangContainer.innerHTML = sortedBidang.map(([name, count]) => `
-                        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-700/40 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-colors">
-                            <span class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-[200px]" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+                        <div class="flex items-center justify-between p-2.5 rounded-2xl mac-glass-inset hover:bg-white/70 dark:hover:bg-slate-700/60 transition-colors">
+                            <span class="font-medium text-slate-700 dark:text-slate-200 truncate max-w-[200px]" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
                             <span class="font-bold text-brand-600 dark:text-brand-400 whitespace-nowrap ml-2">${count} Pegawai</span>
                         </div>
                     `).join('');
@@ -2022,8 +2186,8 @@
             const widgetLevel = document.getElementById('widget-level');
             if (widgetLevel) {
                 widgetLevel.innerHTML = Object.entries(levelCounts).map(([lvl, cnt]) => `
-                    <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-700/40">
-                        <span class="font-medium text-slate-700 dark:text-slate-300">${escapeHtml(lvl)}</span>
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl mac-glass-inset">
+                        <span class="font-medium text-slate-700 dark:text-slate-200">${escapeHtml(lvl)}</span>
                         <span class="font-bold text-slate-900 dark:text-white">${cnt}</span>
                     </div>
                 `).join('');
@@ -2042,7 +2206,7 @@
                     widgetPensiun.innerHTML = '<p class="text-slate-400">Tidak ada data pensiun terdekat.</p>';
                 } else {
                     widgetPensiun.innerHTML = pensiunList.map(p => `
-                        <div class="p-2.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 flex items-center justify-between gap-2">
+                        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between gap-2">
                             <div class="overflow-hidden">
                                 <div class="font-bold text-slate-900 dark:text-white text-xs truncate">${escapeHtml(p.Nama)}</div>
                                 <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(p.Jabatan)}</div>
@@ -2110,8 +2274,8 @@
 
         function renderCharts() {
             const isDark = document.documentElement.classList.contains('dark');
-            const textColor = isDark ? '#f1f5f9' : '#334155';
-            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)';
+            const textColor = isDark ? '#e2e8f0' : '#334155';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.06)';
 
             const bidangCounts = {};
             rawPegawaiData.forEach(p => {
@@ -2130,14 +2294,16 @@
                         labels: Object.keys(bidangCounts),
                         datasets: [{
                             data: Object.values(bidangCounts),
-                            backgroundColor: ['#0284c7', '#6366f1', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'],
+                            backgroundColor: ['#0ea5e9', '#6366f1', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'],
                             borderWidth: 2,
-                            borderColor: isDark ? '#1e293b' : '#ffffff'
+                            borderColor: isDark ? 'rgba(22, 29, 46, 0.85)' : 'rgba(255, 255, 255, 0.9)',
+                            hoverOffset: 8
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
+                        cutout: '66%',
                         animation: {
                             animateScale: true,
                             animateRotate: true,
@@ -2145,7 +2311,7 @@
                             easing: 'easeOutQuart'
                         },
                         plugins: {
-                            legend: { position: 'bottom', labels: { color: textColor, font: { size: 10 } } }
+                            legend: { position: 'bottom', labels: { color: textColor, font: { size: 11, family: 'Inter' }, usePointStyle: true, padding: 14 } }
                         }
                     }
                 });
@@ -2169,8 +2335,9 @@
                         datasets: [{
                             label: 'Jumlah Pegawai',
                             data: Object.values(statusCounts),
-                            backgroundColor: '#6366f1',
-                            borderRadius: 8
+                            backgroundColor: ['rgba(99, 102, 241, 0.85)', 'rgba(14, 165, 233, 0.85)', 'rgba(16, 185, 129, 0.85)', 'rgba(245, 158, 11, 0.85)'],
+                            borderRadius: 12,
+                            borderSkipped: false
                         }]
                     },
                     options: {
@@ -2182,11 +2349,11 @@
                         },
                         scales: {
                             x: { 
-                                ticks: { color: textColor },
+                                ticks: { color: textColor, font: { size: 11 } },
                                 grid: { display: false }
                             },
                             y: { 
-                                ticks: { color: textColor, stepSize: 1 }, 
+                                ticks: { color: textColor, stepSize: 1, font: { size: 11 } }, 
                                 grid: { color: gridColor },
                                 beginAtZero: true 
                             }
