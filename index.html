@@ -1462,6 +1462,7 @@
             if (!str || str === '-' || str === 'undefined' || str === 'null') return null;
             str = String(str).trim();
 
+            // 1. Handle Excel serial date numbers (e.g., 46368)
             if (/^\d{4,5}(\.\d+)?$/.test(str)) {
                 const serial = parseFloat(str);
                 if (serial > 1000) {
@@ -1472,29 +1473,60 @@
                 }
             }
 
+            // 2. Handle Google Sheets / ISO Date format: Date(YYYY,M,D) atau YYYY-MM-DDTHH:mm...
+            const gvizMatch = str.match(/^Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)$/i);
+            if (gvizMatch) {
+                return new Date(parseInt(gvizMatch[1]), parseInt(gvizMatch[2]), parseInt(gvizMatch[3]));
+            }
+            if (str.includes('T') && /^\d{4}-\d{2}-\d{2}T/.test(str)) {
+                const [y, m, d] = str.split('T')[0].split('-').map(Number);
+                return new Date(y, m - 1, d);
+            }
+
+            // 3. Handle YYYY-MM-DD or YYYY/MM/DD
             if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(str)) {
                 const [y, m, d] = str.split(/[\/\-]/).map(Number);
                 return new Date(y, m - 1, d);
             }
 
-            const indonesianMonths = {
-                'jan': 0, 'januari': 0, 'feb': 1, 'februari': 1, 'mar': 2, 'maret': 2,
-                'apr': 3, 'april': 3, 'mei': 4, 'jun': 5, 'juni': 5, 'jul': 6, 'juli': 6,
-                'agt': 7, 'agust': 7, 'agustus': 7, 'sep': 8, 'september': 8,
-                'okt': 9, 'oktober': 9, 'nov': 10, 'november': 10, 'des': 11, 'desember': 11
+            // 4. Handle Indonesian & English Month Names (e.g., 12 Desember 2026, 01-Jan-2027, 1 Mei 2028)
+            const monthMap = {
+                'jan': 0, 'januari': 0, 'january': 0,
+                'feb': 1, 'februari': 1, 'february': 1, 'peb': 1, 'pebruari': 1,
+                'mar': 2, 'maret': 2, 'march': 2,
+                'apr': 3, 'april': 3,
+                'mei': 4, 'may': 4,
+                'jun': 5, 'juni': 5, 'june': 5,
+                'jul': 6, 'juli': 6, 'july': 6,
+                'agt': 7, 'agust': 7, 'agustus': 7, 'aug': 7, 'august': 7,
+                'sep': 8, 'sept': 8, 'september': 8,
+                'okt': 9, 'oktober': 9, 'oct': 9, 'october': 9,
+                'nov': 10, 'november': 10, 'nop': 10, 'nopember': 10,
+                'des': 11, 'desember': 11, 'dec': 11, 'december': 11
             };
 
-            const textMatch = str.match(/^(\d{1,2})[\s\/\-\.]+([a-zA-Z]+)[\s\/\-\.]+(\d{2,4})$/i);
+            const textMatch = str.match(/^(\d{1,2})[\s\/\-\.,]+([a-zA-Z]+)[\s\/\-\.,]+(\d{2,4})$/i);
             if (textMatch) {
                 const d = parseInt(textMatch[1]);
                 const mStr = textMatch[2].toLowerCase();
                 let y = parseInt(textMatch[3]);
-                if (y < 100) y += 1900;
-                if (Object.prototype.hasOwnProperty.call(indonesianMonths, mStr)) {
-                    return new Date(y, indonesianMonths[mStr], d);
+                if (y < 100) y += (y > 30 ? 1900 : 2000);
+                if (Object.prototype.hasOwnProperty.call(monthMap, mStr)) {
+                    return new Date(y, monthMap[mStr], d);
                 }
             }
 
+            // Handle Month Year only (e.g., Desember 2026 -> tanggal 1 bulan tersebut)
+            const monthYearMatch = str.match(/^([a-zA-Z]+)[\s\/\-\.,]+(\d{4})$/i);
+            if (monthYearMatch) {
+                const mStr = monthYearMatch[1].toLowerCase();
+                const y = parseInt(monthYearMatch[2]);
+                if (Object.prototype.hasOwnProperty.call(monthMap, mStr)) {
+                    return new Date(y, monthMap[mStr], 1);
+                }
+            }
+
+            // 5. Handle numeric DD/MM/YYYY, DD-MM-YYYY, MM/DD/YYYY, DD.MM.YYYY
             const parts = str.split(/[\/\-\.]/);
             if (parts.length === 3) {
                 let d, m, y;
@@ -1503,49 +1535,84 @@
                     m = parseInt(parts[1]) - 1;
                     d = parseInt(parts[2]);
                 } else {
-                    d = parseInt(parts[0]);
-                    m = parseInt(parts[1]) - 1;
+                    const p0 = parseInt(parts[0]);
+                    const p1 = parseInt(parts[1]);
                     y = parseInt(parts[2]);
                     if (y < 100) {
                         y = y > 30 ? 1900 + y : 2000 + y;
                     }
+                    // Jika bagian kedua > 12 (misal format MM/DD/YYYY seperti 12/25/2026)
+                    if (p1 > 12 && p0 <= 12) {
+                        m = p0 - 1;
+                        d = p1;
+                    } else {
+                        d = p0;
+                        m = p1 - 1;
+                    }
                 }
                 if (!isNaN(y) && !isNaN(m) && !isNaN(d) && d > 0 && d <= 31 && m >= 0 && m < 12) {
-                    return new Date(y, m, d);
+                    const candidate = new Date(y, m, d);
+                    if (!isNaN(candidate.getTime())) return candidate;
                 }
+            }
+
+            // 6. Fallback ke native Date parser jika format standar lain
+            const fallbackDate = new Date(str);
+            if (!isNaN(fallbackDate.getTime()) && fallbackDate.getFullYear() > 1930 && fallbackDate.getFullYear() < 2100) {
+                return new Date(fallbackDate.getFullYear(), fallbackDate.getMonth(), fallbackDate.getDate());
             }
 
             return null;
         }
 
-        function parsePensiunDate(p) {
+        function parseBirthDateFromPegawai(p) {
             if (!p) return null;
-
-            if (p.TanggalPensiun && p.TanggalPensiun !== '-' && p.TanggalPensiun !== 'undefined') {
-                const parsed = parseDateString(p.TanggalPensiun);
-                if (parsed) return parsed;
-            }
-
             let tglLahir = parseDateString(p.TanggalLahir);
-            
+
+            // Ekstrak tanggal lahir dari 8 digit pertama NIP (YYYYMMDD) jika kolom Tanggal Lahir kosong/tidak valid
             if (!tglLahir && p.NIP) {
-                const cleanNip = p.NIP.replace(/\s+/g, '');
-                if (/^\d{8}/.test(cleanNip)) {
+                const cleanNip = String(p.NIP).replace(/[^0-9]/g, '');
+                if (cleanNip.length >= 8) {
                     const y = parseInt(cleanNip.substring(0, 4));
                     const m = parseInt(cleanNip.substring(4, 6)) - 1;
                     const d = parseInt(cleanNip.substring(6, 8));
-                    if (y > 1940 && y < 2010 && m >= 0 && m < 12 && d > 0 && d <= 31) {
-                        tglLahir = new Date(y, m, d);
+                    if (y >= 1940 && y <= 2015 && m >= 0 && m < 12 && d >= 1 && d <= 31) {
+                        const candidate = new Date(y, m, d);
+                        if (!isNaN(candidate.getTime())) tglLahir = candidate;
                     }
                 }
             }
+            return tglLahir;
+        }
 
+        function getEffectiveBUP(p) {
+            if (!p) return 58;
+            const bupMatch = String(p.BUP || '').match(/\d+/);
+            if (bupMatch) {
+                const val = parseInt(bupMatch[0]);
+                if (val >= 50 && val <= 70) return val;
+            }
+            const lvl = String(p.Level || '').toLowerCase();
+            const jab = String(p.Jabatan || '').toLowerCase();
+            if (lvl.includes('eselon ii') || lvl.includes('kadis') || lvl.includes('sekdis') || lvl.includes('utama') || lvl.includes('madya') || jab.includes('kepala dinas') || jab.includes('ahli madya') || jab.includes('ahli utama')) {
+                return 60;
+            }
+            return 58;
+        }
+
+        function parsePensiunDate(p) {
+            if (!p) return null;
+
+            // 1. Cek langsung dari kolom Tanggal Pensiun
+            if (p.TanggalPensiun && p.TanggalPensiun !== '-' && p.TanggalPensiun !== 'undefined') {
+                const parsed = parseDateString(p.TanggalPensiun);
+                if (parsed && !isNaN(parsed.getTime())) return parsed;
+            }
+
+            // 2. Hitung otomatis dari Tanggal Lahir / NIP + BUP (TMT Pensiun: tanggal 1 bulan berikutnya setelah ulang tahun BUP)
+            const tglLahir = parseBirthDateFromPegawai(p);
             if (tglLahir) {
-                let bupYears = parseInt(p.BUP);
-                if (isNaN(bupYears) || bupYears <= 0) {
-                    bupYears = (p.Level && (p.Level.includes('Eselon II') || p.Level.includes('Utama') || p.Level.includes('Madya'))) ? 60 : 58;
-                }
-                
+                const bupYears = getEffectiveBUP(p);
                 let pensiunYear = tglLahir.getFullYear() + bupYears;
                 let pensiunMonth = tglLahir.getMonth() + 1;
                 if (pensiunMonth > 11) {
@@ -1558,9 +1625,18 @@
             return null;
         }
 
+        function formatIndoDate(dateObj) {
+            if (!dateObj || isNaN(dateObj.getTime())) return '-';
+            return dateObj.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
         function calculateCountdown(pensiunDate) {
             if (!pensiunDate || isNaN(pensiunDate.getTime())) {
-                return { text: "Tanggal Tidak Valid", status: "unknown", daysLeft: 99999 };
+                return { text: "Data Tanggal Belum Lengkap", status: "unknown", daysLeft: 999999 };
             }
 
             const now = new Date();
@@ -1568,7 +1644,7 @@
             const target = new Date(pensiunDate);
             target.setHours(0, 0, 0, 0);
 
-            const diffTime = target - now;
+            const diffTime = target.getTime() - now.getTime();
             const totalDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
             if (totalDays < 0) {
@@ -1592,7 +1668,12 @@
                 months += 12;
             }
 
-            const text = `${years} tahun ${months} bulan ${days} hari`;
+            const parts = [];
+            if (years > 0) parts.push(`${years} thn`);
+            if (months > 0) parts.push(`${months} bln`);
+            if (days > 0 || parts.length === 0) parts.push(`${days} hr`);
+
+            const text = parts.join(' ');
             let status = "normal";
             if (totalDays <= 365) status = "critical";
             else if (totalDays <= 730) status = "warning";
@@ -1670,7 +1751,7 @@
                     </td>
                     <td class="py-3.5 px-4">${badgeStatus}</td>
                     <td class="py-3.5 px-4 text-center">${badgeAktif}</td>
-                    <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(p.TanggalPensiun)}</td>
+                    <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml((() => { const d = parsePensiunDate(p); return d ? formatIndoDate(d) : (p.TanggalPensiun || '-'); })())}</td>
                     <td class="py-3.5 px-4 text-center">
                         <button onclick="openDetailModal(${startIdx + index})" class="p-2 rounded-xl text-slate-500 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-500/15 transition-all active:scale-90" title="Lihat Detail">
                             <i class="fa-solid fa-eye text-sm"></i>
@@ -2080,8 +2161,10 @@
 
             const pensiunList = rawPegawaiData.map(p => {
                 const dateObj = parsePensiunDate(p);
+                const birthObj = parseBirthDateFromPegawai(p);
+                const effectiveBup = getEffectiveBUP(p);
                 const countdown = calculateCountdown(dateObj);
-                return { ...p, dateObj, countdown };
+                return { ...p, dateObj, birthObj, effectiveBup, countdown };
             }).filter(p => p.dateObj !== null);
 
             pensiunList.sort((a, b) => a.countdown.daysLeft - b.countdown.daysLeft);
@@ -2113,9 +2196,8 @@
                     countdownBadge = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-500/15 text-slate-600 dark:text-slate-400"><i class="fa-solid fa-check mr-1.5"></i>Sudah Pensiun</span>`;
                 }
 
-                let displayPensiunDate = p.TanggalPensiun && p.TanggalPensiun !== '-' 
-                    ? p.TanggalPensiun 
-                    : p.dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const displayBirthDate = p.birthObj ? formatIndoDate(p.birthObj) : (p.TanggalLahir || '-');
+                const displayPensiunDate = p.dateObj ? formatIndoDate(p.dateObj) : (p.TanggalPensiun || '-');
 
                 tr.innerHTML = `
                     <td class="py-3.5 px-4 text-center font-medium text-slate-400">${index + 1}</td>
@@ -2136,8 +2218,8 @@
                         <div class="text-[11px] text-slate-400">${escapeHtml(p.Bidang)}</div>
                     </td>
                     <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                        <div class="text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(p.TanggalLahir)}</div>
-                        <div class="text-[10px] text-slate-400">BUP: ${escapeHtml(p.BUP)} Thn</div>
+                        <div class="text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(displayBirthDate)}</div>
+                        <div class="text-[10px] text-slate-400">BUP: ${escapeHtml(String(p.effectiveBup))} Thn</div>
                     </td>
                     <td class="py-3.5 px-4 text-center font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">
                         ${escapeHtml(displayPensiunDate)}
@@ -2376,9 +2458,17 @@
             document.getElementById('detail-bidang').textContent = p.Bidang;
             document.getElementById('detail-tim').textContent = p.Tim;
             document.getElementById('detail-level').textContent = p.Level;
-            document.getElementById('detail-tgl-lahir').textContent = p.TanggalLahir;
-            document.getElementById('detail-bup').textContent = `${p.BUP} Tahun`;
-            document.getElementById('detail-tgl-pensiun').textContent = p.TanggalPensiun;
+
+            const birthDateObj = parseBirthDateFromPegawai(p);
+            const pensiunDateObj = parsePensiunDate(p);
+            const effectiveBup = getEffectiveBUP(p);
+            const countdownInfo = calculateCountdown(pensiunDateObj);
+
+            document.getElementById('detail-tgl-lahir').textContent = birthDateObj ? formatIndoDate(birthDateObj) : (p.TanggalLahir || '-');
+            document.getElementById('detail-bup').textContent = `${effectiveBup} Tahun`;
+            document.getElementById('detail-tgl-pensiun').textContent = pensiunDateObj
+                ? `${formatIndoDate(pensiunDateObj)} (${countdownInfo.text})`
+                : (p.TanggalPensiun || '-');
             document.getElementById('detail-keterangan').textContent = p.Keterangan;
 
             document.getElementById('copy-detail-nama').onclick = () => copyToClipboard(p.Nama, 'Nama');
